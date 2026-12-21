@@ -36,6 +36,15 @@ downloads:
 # This is the section where you manage your linters. (https://docs.trunk.io/check/configuration)
 lint:
   definitions:
+    # An empty -shellcheck= stops actionlint from running shellcheck on the
+    # run: scripts of the workflows; it would otherwise take whichever
+    # shellcheck the PATH of the linter happens to hold.
+    - name: actionlint
+      commands:
+        - name: lint
+          output: actionlint
+          run: actionlint -shellcheck= -format "{{json .}}" ${target}
+          success_codes: [0, 1]
     # See https://github.com/trunk-io/plugins/pull/1063
     # parse_regex is matched against the whole output of a batch, so `^`
     # needs `(?m)` to match at every line; without it Trunk reports only the

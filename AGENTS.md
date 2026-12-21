@@ -145,7 +145,8 @@ Trunk orchestrates multiple linters and formatters. The enabled tools are:
 
 - **biome** — CSS, JSON, Markdown and YAML formatting, Markdown and YAML
   linting
-- **actionlint** — GitHub Actions workflow validation
+- **actionlint** — GitHub Actions workflow validation, without shellcheck on
+  the `run:` scripts (its command is overridden with `-shellcheck=`)
 - **git-diff-check** — Detects unresolved merge conflicts
 - **oxipng** — PNG optimization
 - **trufflehog** — Secret scanning
@@ -213,7 +214,7 @@ visitor hovers, in the light or dark variant that matches
 
 1. GitHub Pages deploys from the `main` branch — wait a few minutes after push
 2. Check the [pages-build-deployment
-   workflow](https://github.com/freelensapp/freelensapp.github.io/actions/workflows/pages/pages-build-deployment)
+workflow](https://github.com/freelensapp/freelensapp.github.io/actions/workflows/pages/pages-build-deployment)
    for errors
 3. Verify the file is not in `.gitignore`
 
