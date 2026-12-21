@@ -89,7 +89,6 @@ lint:
           run_from: ${root_or_parent_with(biome.jsonc)}
       run_timeout: 1m
   enabled:
-    - svgo@4.1.0
     - actionlint@1.17.1
     - biome@2.6.8! # datasource=npm depName=@biomejs/biome
     - git-diff-check
@@ -102,6 +101,7 @@ lint:
     - pinact
     - prettier
     - renovate
+    - svgo
     - yamlfmt
 actions:
   enabled:
